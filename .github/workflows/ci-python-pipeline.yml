@@ -1,0 +1,12 @@
+name: ci-python-pipeline
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: verify python version
+        run: python3 --version
+      - name: verify the user details
+        run: 'echo "GitHub User: ${{github.actor}}"'
+      
+        
