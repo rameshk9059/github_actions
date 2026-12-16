@@ -8,5 +8,9 @@ jobs:
         run: python3 --version
       - name: verify the user details
         run: 'echo "GitHub User: ${{github.actor}}"'
+      - name: checkout
+        uses: actions/checkout@v6.1.0
+      - name: test the python program
+        run: python -m unittest discover -s test.*.py -v
       
         
