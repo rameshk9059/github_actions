@@ -11,6 +11,6 @@ jobs:
       - name: checkout
         uses: actions/checkout@v6.1.0
       - name: test the python program
-        run: python -m unittest discover -s "test_calculator.py" -v
+        run: python -m unittest discover -s . "test_calculator.py" -v
 
         
