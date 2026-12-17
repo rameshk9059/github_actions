@@ -26,6 +26,6 @@ jobs:
       - name: checkout
         uses: actions/checkout@v6.1.0
       - name: Gitleaks
-        uses: gitleaks/gitleaks-action@v2.3.4
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
