@@ -31,6 +31,11 @@ concurrency:
 
 
 jobs:
+  group_check:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: check group name
+        run: echo "group is ${{github.repository}}-${{github.ref}} "
   deploy:
     cancel-timeout-minutes: 10
     
