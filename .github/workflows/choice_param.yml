@@ -1,0 +1,47 @@
+name: choice parameter pipeline
+on: 
+ workflow_dispatch:
+   inputs:
+     environments:
+      description: "select your environment to deploy the code"
+      required: true
+      type: choice
+      options:
+        - dev
+        - qa
+        - prod
+     application:
+       description: "select a application"
+       required: true
+       type: choice
+       options:
+         - frontend
+         - backend
+         - db
+     debug:
+       description: "Enable debug mode ?"
+       required: true
+       type: boolean
+       default: false
+permissions:
+  contents: read
+concurrency:
+  group: ${{github.repository}}-${{github.ref}}
+  cancel-in-progress: true
+
+
+jobs:
+  deploy:
+    cancel-timeout-minutes: 10
+    
+    runs-on: ubuntu-22.04
+    steps:
+      - name: displaying selected inputs
+        run: |
+          echo "environment is selected as ${{inputs.environments}}"
+          echo "application is selected as ${{inputs.application}}"
+          echo "debug mode is $${{inputs.debug}}"
+
+      - name: Deploy
+        run: |
+          echo "Deploying ${{inputs.application}} in to ${{inputs.environments}} "
