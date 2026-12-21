@@ -1,0 +1,47 @@
+name: python-ci
+
+on: 
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+permissions: read-all
+
+jobs:
+  python_check:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: python version check
+        run: python3 --version
+   
+  code_analysis:
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        python_version: ['3.10', '3.12']
+    concurrency:
+      group: ${{github.workflow}}-${{github.ref}}
+      cancel-in-progress: true
+    steps:
+      - name: checkout the code
+        uses: actions/checkout@v6.1.0
+        with:
+          fetch-depth: 0
+        env:
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+      - name: python setup
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{matrix.python_version}}
+        
+      - name: install requirements
+        run: pip install -r requirements.txt
+      - name: run pytest
+        run: python -m pytest --junitxml=test-results.xml
+      - name: ruff check
+        run: ruff check .
+      - name: scan Python source with Bandit
+        run: bandit -r src
+      - name: Audit dependencies
+        run: pip-audit -r requirements.txt
+  
