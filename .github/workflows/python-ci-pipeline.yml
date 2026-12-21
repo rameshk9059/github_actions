@@ -55,7 +55,7 @@ jobs:
        env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
      - name: packing the artifacts
-       run: tar -cvf task-tracker.tar tests app.py Dockerfile src
+       run: tar -cvf task-tracker.tar tests Dockerfile src
      - name: uploading artifacts
        uses: actions/upload-artifact@v7.0.2
        if: always()
