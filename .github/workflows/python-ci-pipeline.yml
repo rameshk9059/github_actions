@@ -45,3 +45,54 @@ jobs:
       - name: Audit dependencies
         run: pip-audit -r requirements.txt
   
+  packaging:
+   runs-on: ubuntu-22.04
+   steps:
+     - name: packing the artifacts
+       run: tar -cvf task-tracker.tar tests app.py Dockerfile src
+     - name: uploading artifacts
+       uses: actions/upload-artifact@v7.0.2
+       if: always()
+       with:
+         name: ${{github.workflow}}-${{github.sha}}
+         path: task-tracker.tar
+         if-no-files-found: warn
+         retention-days: 4
+         
+  Downloading_artifact:
+   runs-on: ubuntu-22.04
+   needs: [code_analysis,packaging]
+   steps:
+     - name: download artifact
+       uses: actions/download-artifact@v8.0.2
+       with:
+         name: ${{github.workflow}}-${{github.sha}}
+         path: ./docker-dir
+     - name: extract the artifact
+       run: |
+         cd docker-dir
+         tar -xvf task-tracker.tar
+     - name: Docker Setup Buildx
+       uses: docker/setup-buildx-action@v4.4.1
+     - name: Docker image build
+       uses: docker/build-push-action@v7.4.0
+       with:
+         context: ./docker-dir
+         file: ./docker-dir/Dockerfile
+         push: false
+         tags: task-tracker-${{github.sha}}
+  
+     - name: trivy installation
+       uses: aquasecurity/trivy-action@v0.36.0
+       with:
+         scan-type: image
+         image-ref: task-tracker-${{github.sha}}
+         format: table
+         severity: MEDIUM,HIGH,CRITICAL
+         ignore-unfixed: false
+         vuln-type: os,library
+
+       
+       
+         
+         
