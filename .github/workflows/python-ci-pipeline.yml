@@ -48,6 +48,12 @@ jobs:
   packaging:
    runs-on: ubuntu-22.04
    steps:
+     - name: checkout the code
+       uses: actions/checkout@v6.1.0
+       with:
+          fetch-depth: 0
+       env:
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
      - name: packing the artifacts
        run: tar -cvf task-tracker.tar tests app.py Dockerfile src
      - name: uploading artifacts
