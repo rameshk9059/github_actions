@@ -86,6 +86,7 @@ jobs:
          context: ./docker-dir
          file: ./docker-dir/Dockerfile
          push: false
+         load: true
          tags: task-tracker-${{github.sha}}
   
      - name: trivy installation
