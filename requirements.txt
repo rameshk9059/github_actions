@@ -1,0 +1,6 @@
+# This demo has no third-party runtime dependencies.
+ruff
+pytest
+flask
+bandit 
+pip-audit
