@@ -1,6 +1,6 @@
 name: gitleaks schedule workflow
 on:
- workflow_dispatch: 
+ 
  schedule:
    - cron: '*/10 * * * *'
 
