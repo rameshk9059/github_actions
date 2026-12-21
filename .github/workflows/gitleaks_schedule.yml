@@ -1,0 +1,36 @@
+name: gitleaks schedule workflow
+on:
+ workflow_dispatch: 
+ schedule:
+   - cron: 10 * * * *
+
+jobs:
+  gitleaks_schedule:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - name: Install Gitleaks
+        run: |
+          VERSION=8.24.3
+          wget -q https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz
+          tar -xzf gitleaks_${VERSION}_linux_x64.tar.gz
+          sudo mv gitleaks /usr/local/bin/
+
+      - name: Scan complete Git history
+        run: |
+          gitleaks detect \
+            --source . \
+            --log-opts="--all" \
+            --redact \
+            --verbose \
+            --exit-code=2 \
+            --report-format=sarif \
+            --report-path=results.sarif
+
+      - name: Upload Gitleaks report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: gitleaks-results
+          path: results.sarif
+          if-no-files-found: ignore
