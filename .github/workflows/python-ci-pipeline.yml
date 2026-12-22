@@ -63,14 +63,14 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: python-sbom
-          path: sbom.json
+          path: sbom-${{matrix.python-version}}.json
           retention-days: 10
           
       - name: trivy installation
         uses: aquasecurity/trivy-action@v0.36.0
         with:
          scan-type: sbom
-         scan-ref: sbom.json
+         scan-ref: sbom-${{matrix.python-version}}.json
          exit-code: 1
          severity: HIGH,CRITICAL
   
@@ -128,8 +128,18 @@ jobs:
          severity: MEDIUM,HIGH,CRITICAL
          ignore-unfixed: false
          vuln-type: os,library
+     
+     - name: Docker hub login
+       uses: docker/login-action@v4.8.0
+       with:
 
-       
-       
+         username: ${{secrets.DOCKERHUB_USERNAME}}
+         password: ${{secrets.DOCKERHUB_TOKEN}}
+
+     - name: Push Docker image
+       run: |
+         docker push ${{ secrets.DOCKERHUB_USERNAME }}/task-tracker:${{ github.sha }}
+         docker push ${{ secrets.DOCKERHUB_USERNAME }}/task-tracker:latest
+         
          
          
