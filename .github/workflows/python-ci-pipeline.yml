@@ -57,7 +57,7 @@ jobs:
         run: |
           cyclonedx-py requirements requirements.txt \
             --output-format JSON \
-            --output-file sbom.json
+            --output-file sbom-${{matrix.python-version}}.json
           
       - name: Upload SBOM file
         uses: actions/upload-artifact@v7.0.2
