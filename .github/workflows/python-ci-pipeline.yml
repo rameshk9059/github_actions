@@ -143,7 +143,7 @@ jobs:
      - name: Push Docker image
        run: |
          docker push ${{ secrets.DOCKERHUB_USERNAME }}/task-tracker:${{ github.sha }}
-         docker push ${{ secrets.DOCKERHUB_USERNAME }}/task-tracker:latest
+        
          
          
          
